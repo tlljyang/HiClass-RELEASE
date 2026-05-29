@@ -1,0 +1,20 @@
+# AI Service Configuration
+# SearXNG网页搜索是为了补充AI的数据库。这个是我自建的，可以随便用。你也可以使用自己的SearXNG，但请使用SearXNG Response JSON格式。
+ai:
+  api_url: "https://ark.cn-beijing.volces.com/api/v3/responses"
+  api_key: ""
+  model: ""
+
+pal:
+  api_url: "https://ark.cn-beijing.volces.com/api/v3/responses"
+  api_key: ""
+  model: ""
+# AI和Pal都是AI接入。
+# AI接入的是：处理Searxng搜索并提供反馈的AI功能，实现于ASK AI的查询课程/老师模块
+# Pal接入的是：根据ForLLM.md中的指令，实现执行自动查询/反馈/block课的Agent
+# 推荐的AI需求：前者需要总结能力强，后者需要代码执行能力强。与此同时pre时间有限，需要快速处理。
+# 我的配置是：豆包2.0mini + 豆包2.0code。请参考火山或对应平台的文档进行配置。
+# 不推荐使用qwen系模型。
+searxng:
+  url: "http://alist.tlljyang.pp.ua:4561/search"
+  max_results: 10

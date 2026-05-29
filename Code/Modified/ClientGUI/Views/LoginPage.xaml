@@ -1,0 +1,38 @@
+<Page
+    x:Class="ClientGUI.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="520">
+        <StackPanel Spacing="16" Padding="32">
+
+            <TextBlock Text="Course Timetable Inquiry System"
+                       FontSize="24" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,8"
+                       TextWrapping="Wrap" TextAlignment="Center"/>
+
+            <TextBlock Text="Connect to Server" FontSize="16" FontWeight="SemiBold" Margin="0,8,0,0"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox x:Name="ServerIpBox" Header="Server IP" Text="127.0.0.1" Width="260" KeyDown="ServerField_KeyDown"/>
+                <TextBox x:Name="ServerPortBox" Header="Port" Text="50000" Width="120" KeyDown="ServerField_KeyDown"/>
+            </StackPanel>
+
+            <Button x:Name="ConnectBtn" Content="Connect" Click="Connect_Click"
+                    HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}"/>
+
+            <TextBlock Text="Login" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,0"/>
+
+            <TextBox x:Name="UsernameBox" Header="Username" PlaceholderText="Enter username" KeyDown="LoginField_KeyDown"/>
+            <PasswordBox x:Name="PasswordBox" Header="Password" PlaceholderText="Enter password" KeyDown="LoginField_KeyDown"/>
+
+            <Button x:Name="LoginBtn" Content="Login" Click="Login_Click"
+                    HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}"
+                    IsEnabled="False"/>
+
+            <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" Margin="0,8,0,0"/>
+
+        </StackPanel>
+    </Grid>
+</Page>

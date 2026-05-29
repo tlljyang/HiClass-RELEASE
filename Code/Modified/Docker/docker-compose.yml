@@ -1,0 +1,94 @@
+# Docker Compose - DCN Course Timetable Server
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_USER:-dcn}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-dcn123456}
+      POSTGRES_DB: ${PG_DB:-dcn}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init_db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-dcn}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        HTTP_PROXY: ${BUILD_PROXY:-}
+        HTTPS_PROXY: ${BUILD_PROXY:-}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-50000}:3000"
+    environment:
+      DATABASE_URL: postgresql://${PG_USER:-dcn}:${PG_PASSWORD:-dcn123456}@postgres:5432/${PG_DB:-dcn}
+      REDIS_URL: redis://redis:6379/0
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-dcn-secret-change-me}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  tcp-server:
+    build:
+      context: ./tcp-server
+      dockerfile: Dockerfile
+      args:
+        HTTP_PROXY: ${BUILD_PROXY:-}
+        HTTPS_PROXY: ${BUILD_PROXY:-}
+    restart: unless-stopped
+    ports:
+      - "${TCP_PORT:-50001}:50001"
+    environment:
+      PG_HOST: postgres
+      PG_PORT: 5432
+      PG_USER: ${PG_USER:-dcn}
+      PG_PASSWORD: ${PG_PASSWORD:-dcn123456}
+      PG_DB: ${PG_DB:-dcn}
+      REDIS_URL: redis://redis:6379/0
+      TCP_PORT: "50001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery-worker:
+    build:
+      context: ./celery-worker
+      dockerfile: Dockerfile
+      args:
+        HTTP_PROXY: ${BUILD_PROXY:-}
+        HTTPS_PROXY: ${BUILD_PROXY:-}
+    restart: unless-stopped
+    environment:
+      PG_HOST: postgres
+      PG_PORT: 5432
+      PG_USER: ${PG_USER:-dcn}
+      PG_PASSWORD: ${PG_PASSWORD:-dcn123456}
+      PG_DB: ${PG_DB:-dcn}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

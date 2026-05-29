@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package dcn;
+
+option csharp_namespace = "Dcn";
+
+enum RequestType {
+  REQUEST_UNKNOWN = 0;
+  LOGIN = 1;
+  LOGOUT = 2;
+  QUERY_COURSE = 3;
+  QUERY_INSTRUCTOR = 4;
+  QUERY_ALL = 5;
+  QUERY_TIMESLOT = 6;
+  ADD_COURSE = 7;
+  UPDATE_COURSE = 8;
+  DELETE_COURSE = 9;
+  BLOCK_COURSE = 10;
+  UNBLOCK_COURSE = 11;
+  UPDATE_PROFILE = 12;
+  LIST_USERS = 13;
+  CREATE_USER = 14;
+  UPDATE_USER = 15;
+  DISABLE_USER = 16;
+  ENABLE_USER = 17;
+  DELETE_USER = 18;
+}
+
+enum ResponseStatus {
+  STATUS_UNKNOWN = 0;
+  SUCCESS = 1;
+  FAILURE = 2;
+  ERROR_MALFORMED = 3;
+  ERROR_UNAUTHORIZED = 4;
+  ERROR_NOT_FOUND = 5;
+}
+
+message Course {
+  string code = 1;
+  string title = 2;
+  string section = 3;
+  string instructor = 4;
+  string day = 5;
+  string start_time = 6;
+  string end_time = 7;
+  string classroom = 8;
+  string must = 9;
+  string mustnot = 10;
+}
+
+message UserInfo {
+  string username = 1;
+  string role = 2;
+  bool enabled = 3;
+}
+
+message Request {
+  RequestType type = 1;
+  string username = 2;
+  string password = 3;
+  string param1 = 4;
+  string param2 = 5;
+  string param3 = 6;
+  Course course_data = 7;
+}
+
+message Response {
+  ResponseStatus status = 1;
+  string message = 2;
+  repeated Course courses = 3;
+  repeated UserInfo users = 4;
+}

@@ -1,0 +1,200 @@
+<Page
+    x:Class="ClientGUI.Views.QueryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: User info + ASK AI -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="Welcome," FontSize="18" VerticalAlignment="Center"/>
+                <TextBlock x:Name="UserText" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBlock Text="(" FontSize="18" VerticalAlignment="Center"/>
+                <TextBlock x:Name="RoleText" FontSize="18" VerticalAlignment="Center"/>
+                <TextBlock Text=")" FontSize="18" VerticalAlignment="Center"/>
+                <Button x:Name="LogoutBtn" Content="Logout" Click="Logout_Click" Margin="12,0,0,0"/>
+                <Button x:Name="ChangePasswordBtn" Content="Change Password" Click="ChangePassword_Click" Margin="8,0,0,0"/>
+                <Button x:Name="UnblockBtn" Content="Unblock Courses" Click="Unblock_Click" Margin="8,0,0,0"
+                        Background="{ThemeResource SystemAccentColor}" Foreground="White" CornerRadius="4" Padding="12,4"/>
+            </StackPanel>
+            <Button x:Name="AskAiBtn" Click="AskAi_Click"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    CornerRadius="8" Padding="16,8">
+                <Button.Content>
+                    <TextBlock Text="ASK AI" FontWeight="Bold" Foreground="White" FontSize="13"/>
+                </Button.Content>
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#ff6b6b" Offset="0.0"/>
+                        <GradientStop Color="#feca57" Offset="0.35"/>
+                        <GradientStop Color="#48dbfb" Offset="0.7"/>
+                        <GradientStop Color="#ff9ff3" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+        </Grid>
+
+        <!-- Row 1: Title -->
+        <TextBlock Grid.Row="1" x:Name="TitleText" Text="Search Courses" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <!-- Row 2: Search controls (hidden when timetable tab selected) -->
+        <StackPanel Grid.Row="2" x:Name="SearchPanel" Spacing="8" Margin="0,0,0,16">
+            <StackPanel x:Name="SearchType" Orientation="Horizontal" Spacing="16">
+                <RadioButton Content="Comprehensive Search" Tag="Comprehensive" IsChecked="True"/>
+                <RadioButton Content="By Course Code" Tag="Course"/>
+                <RadioButton Content="By Instructor" Tag="Instructor"/>
+                <RadioButton Content="By Time Slot" Tag="TimeSlot"/>
+                <RadioButton Content="View All" Tag="All"/>
+                <RadioButton Content="View Timetable" Tag="Timetable"/>
+            </StackPanel>
+
+            <StackPanel x:Name="ComprehensivePanel" Orientation="Vertical" Spacing="8" Visibility="Visible">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <AutoSuggestBox x:Name="CompInstructorBox" Header="Instructor" Width="200"
+                                    PlaceholderText="Type to search..." TextChanged="CompFilter_TextChanged"
+                                    SuggestionChosen="CompInstructor_Chosen" QueryIcon="Find" KeyDown="SearchField_KeyDown"/>
+                    <AutoSuggestBox x:Name="CompCodeBox" Header="Course Code" Width="150"
+                                    PlaceholderText="Type to search..." TextChanged="CompFilter_TextChanged"
+                                    SuggestionChosen="CompCode_Chosen" QueryIcon="Find" KeyDown="SearchField_KeyDown"/>
+                    <AutoSuggestBox x:Name="CompClassroomBox" Header="Classroom" Width="150"
+                                    PlaceholderText="Type to search..." TextChanged="CompFilter_TextChanged"
+                                    SuggestionChosen="CompClassroom_Chosen" QueryIcon="Find" KeyDown="SearchField_KeyDown"/>
+                    <ComboBox x:Name="CompDayCombo" Header="Day" Width="100" SelectedIndex="0">
+                        <x:String>Any</x:String>
+                        <x:String>Mon</x:String>
+                        <x:String>Tue</x:String>
+                        <x:String>Wed</x:String>
+                        <x:String>Thu</x:String>
+                        <x:String>Fri</x:String>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <CheckBox x:Name="CompUseStartTime" Content="Start After" VerticalAlignment="Bottom"/>
+                    <TimePicker x:Name="CompStartTime" Width="200" IsEnabled="False"/>
+                    <CheckBox x:Name="CompUseEndTime" Content="End Before" VerticalAlignment="Bottom"/>
+                    <TimePicker x:Name="CompEndTime" Width="200" IsEnabled="False"/>
+                    <Button x:Name="CompSearchBtn" Content="Filter Courses" Click="Search_Click"
+                            Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Bottom"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="SearchRow" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
+                <StackPanel x:Name="SearchBoxPanel">
+                    <AutoSuggestBox x:Name="SearchBox" Header="Course Name / Code" PlaceholderText="Type at least 2 characters to search..."
+                             Width="300" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" QueryIcon="Find" KeyDown="SearchField_KeyDown"/>
+                </StackPanel>
+                <StackPanel x:Name="TimeSlotPanel" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
+                    <ComboBox x:Name="DayCombo" Header="Day" Width="100"
+                              SelectedIndex="0">
+                        <x:String>Mon</x:String>
+                        <x:String>Tue</x:String>
+                        <x:String>Wed</x:String>
+                        <x:String>Thu</x:String>
+                        <x:String>Fri</x:String>
+                    </ComboBox>
+                    <TextBox x:Name="TimeBox" Header="Time" PlaceholderText="e.g. 10:00" Width="120" KeyDown="SearchField_KeyDown"/>
+                </StackPanel>
+                <Button x:Name="SearchBtn" Content="Search" Click="Search_Click"
+                        Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Bottom"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Row 3: Sort controls (hidden when timetable tab selected) -->
+        <StackPanel Grid.Row="3" x:Name="SortPanel" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8" Visibility="Collapsed">
+            <ComboBox x:Name="SortFieldCombo" Header="Sort by" Width="180" SelectedIndex="0"
+                      SelectionChanged="SortField_Changed">
+                <x:String>Course Code</x:String>
+                <x:String>Instructor</x:String>
+                <x:String>Building</x:String>
+                <x:String>Start Time</x:String>
+                <x:String>End Time</x:String>
+            </ComboBox>
+            <ComboBox x:Name="SortOrderCombo" Header="Order" Width="120" SelectedIndex="0"
+                      SelectionChanged="SortField_Changed">
+                <x:String>Ascending</x:String>
+                <x:String>Descending</x:String>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Row 4a: Search results -->
+        <ScrollViewer Grid.Row="4" x:Name="ResultsView" VerticalScrollBarVisibility="Auto">
+            <ListView x:Name="ResultsList" SelectionMode="None"
+                      ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                CornerRadius="8" Padding="16" Margin="0,4">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Course.Code}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding Course.Section}" Foreground="Gray"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Course.Title}" FontSize="14"/>
+                                    <TextBlock Text="{Binding Course.Instructor}" Foreground="Gray"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal" Spacing="12">
+                                    <TextBlock Text="{Binding Course.TimeDisplay}"/>
+                                    <TextBlock Text="{Binding Course.Classroom}" Foreground="Gray"/>
+                                </StackPanel>
+                                <Button Grid.Column="3" x:Name="AddBtn"
+                                        Content="{Binding AddButtonText}"
+                                        Tag="{Binding}"
+                                        Click="AddToTimetable_Click"
+                                        DataContextChanged="AddBtn_DataContextChanged"
+                                        VerticalAlignment="Center"
+                                        MinWidth="130"/>
+                                <Button Grid.Column="4" x:Name="BlockBtn"
+                                        Content="Block"
+                                        Tag="{Binding}"
+                                        Click="Block_Click"
+                                        DataContextChanged="BlockBtn_DataContextChanged"
+                                        VerticalAlignment="Center"
+                                        MinWidth="70" Margin="8,0,0,0"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </ScrollViewer>
+
+        <!-- Row 4b: Timetable view -->
+        <ScrollViewer Grid.Row="4" x:Name="TimetableView" Visibility="Collapsed"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border x:Name="TimetableBorder" Background="White" CornerRadius="8" Padding="8">
+                    <Grid x:Name="TimetableGrid"/>
+                </Border>
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,12,0,0">
+                    <Button Content="Export as Image" Click="ExportTimetable_Click"
+                            Style="{StaticResource AccentButtonStyle}"/>
+                    <Button Content="Export as PDF" Click="ExportPdf_Click"
+                            Style="{StaticResource AccentButtonStyle}"/>
+                    <Button Content="Clear Timetable" Click="ClearTimetable_Click"/>
+                    <Button Content="Return to View Classes" Click="ReturnToClasses_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Row 5: Status -->
+        <InfoBar x:Name="StatusInfo" Grid.Row="5" IsOpen="False" IsClosable="True" Margin="0,8,0,0"/>
+    </Grid>
+</Page>

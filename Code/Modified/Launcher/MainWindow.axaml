@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="OneKeyStart.MainWindow"
+        Title="DCN OneKeyStart"
+        Width="540" Height="400"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#1e1e1e">
+
+    <Window.Styles>
+        <!-- Normal button hover: lighter gray -->
+        <Style Selector="Button.btn-normal:pointerover">
+            <Setter Property="Background" Value="#686868"/>
+        </Style>
+        <!-- Running button hover: darker green -->
+        <Style Selector="Button.btn-running:pointerover">
+            <Setter Property="Background" Value="#4CAF50"/>
+        </Style>
+        <!-- Missing button hover: darker red -->
+        <Style Selector="Button.btn-missing:pointerover">
+            <Setter Property="Background" Value="#C62828"/>
+        </Style>
+        <!-- Action button hover: darker blue -->
+        <Style Selector="Button.btn-action:pointerover">
+            <Setter Property="Background" Value="#1976D2"/>
+        </Style>
+        <!-- Pressed states -->
+        <Style Selector="Button.btn-normal:pressed">
+            <Setter Property="Background" Value="#505050"/>
+        </Style>
+        <Style Selector="Button.btn-running:pressed">
+            <Setter Property="Background" Value="#388E3C"/>
+        </Style>
+        <Style Selector="Button.btn-missing:pressed">
+            <Setter Property="Background" Value="#B71C1C"/>
+        </Style>
+        <Style Selector="Button.btn-action:pressed">
+            <Setter Property="Background" Value="#0D47A1"/>
+        </Style>
+        <!-- Shared button chrome -->
+        <Style Selector="Button.btn-normal, Button.btn-running, Button.btn-missing, Button.btn-action">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="0">
+        <!-- Warning bar at bottom -->
+        <Border DockPanel.Dock="Bottom" Background="Transparent" Padding="0,8">
+            <TextBlock HorizontalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="11"
+                       Foreground="Red"
+                       Text="Note: Docker requires Docker Desktop. Android install requires ADB connected." />
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" Margin="16,12,16,4" RowDefinitions="Auto">
+
+            <!-- Left panel: Servers -->
+            <StackPanel Grid.Column="0" Spacing="12" Margin="0,0,8,0">
+                <TextBlock Text="Server" FontWeight="Bold" FontSize="14"
+                           Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,4" />
+                <Button x:Name="BtnCli" Classes="btn-normal" HorizontalAlignment="Stretch" Height="80"
+                        Click="BtnCli_Click" />
+                <Button x:Name="BtnGui" Classes="btn-normal" HorizontalAlignment="Stretch" Height="80"
+                        Click="BtnGui_Click" />
+            </StackPanel>
+
+            <!-- Right panel: Clients -->
+            <StackPanel Grid.Column="1" Spacing="12" Margin="8,0,0,0">
+                <TextBlock Text="Client" FontWeight="Bold" FontSize="14"
+                           Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,4" />
+                <Button x:Name="BtnClient" Classes="btn-normal" HorizontalAlignment="Stretch" Height="80"
+                        Click="BtnClient_Click" />
+                <Button x:Name="BtnDocker" Classes="btn-action" HorizontalAlignment="Stretch" Height="80"
+                        Click="BtnDocker_Click" />
+                <Button x:Name="BtnAndroid" Classes="btn-action" HorizontalAlignment="Stretch" Height="80"
+                        Click="BtnAndroid_Click" />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

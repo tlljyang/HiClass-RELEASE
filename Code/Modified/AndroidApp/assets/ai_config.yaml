@@ -1,0 +1,9 @@
+# AI Service Configuration
+ai:
+  api_url: "https://ark.cn-beijing.volces.com/api/v3/responses"
+  api_key: ""
+  model: ""
+# 默认是豆包
+searxng:
+  url: "http://alist.tlljyang.pp.ua:4561/search"
+  max_results: 10

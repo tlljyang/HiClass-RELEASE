@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(glm-plan-usage:usage-query-skill)",
+      "Skill(glm-plan-usage:usage-query)",
+      "mcp__zai-mcp-server__extract_text_from_screenshot"
+    ]
+  }
+}
